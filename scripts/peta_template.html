@@ -48,7 +48,7 @@ main{flex:1;display:flex;min-height:0}
 #legend label{display:flex;gap:6px;align-items:center;font-size:12px;margin-top:8px;border-top:1px solid var(--line);padding-top:8px;cursor:pointer}
 #zoom{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:6px}
 #zoom button{width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:17px;cursor:pointer}
-#trio{position:absolute;inset:0;display:none;grid-template-columns:repeat(3,1fr);gap:10px;padding:18px 18px 70px}
+#trio{position:absolute;inset:0;display:none;grid-template-columns:repeat(2,1fr);gap:14px;padding:18px 18px 70px}
 #trio .tm{display:flex;flex-direction:column;min-height:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 12px 8px}
 #trio .tm h4{font-size:15px;color:var(--c1)}
 #trio .tm .ts{font-size:12px;color:var(--mute);margin:2px 0 6px;line-height:1.45}
@@ -122,15 +122,15 @@ td.best{font-weight:700;color:#1f6f66}
 .gb .ser{transition:opacity .25s}
 .gb .vl{opacity:0;transition:opacity .25s}
 #panel[data-hl] .gb .ser{opacity:.15}
-#panel[data-hl="E"] .gb .ser-E,#panel[data-hl="A"] .gb .ser-A,#panel[data-hl="B"] .gb .ser-B{opacity:1}
-#panel[data-hl="E"] .gb .ser-E .vl,#panel[data-hl="A"] .gb .ser-A .vl,#panel[data-hl="B"] .gb .ser-B .vl{opacity:1}
-#panel[data-hl="E"] .lgi[data-v="E"],#panel[data-hl="A"] .lgi[data-v="A"],#panel[data-hl="B"] .lgi[data-v="B"]{background:#dfe9ec;color:#1f2a30;font-weight:700}
+#panel[data-hl="E"] .gb .ser-E,#panel[data-hl="A"] .gb .ser-A{opacity:1}
+#panel[data-hl="E"] .gb .ser-E .vl,#panel[data-hl="A"] .gb .ser-A .vl{opacity:1}
+#panel[data-hl="E"] .lgi[data-v="E"],#panel[data-hl="A"] .lgi[data-v="A"]{background:#dfe9ec;color:#1f2a30;font-weight:700}
 .kt td,.kt th{transition:background .2s}
-#panel[data-hl="E"] .kt .col-E,#panel[data-hl="A"] .kt .col-A,#panel[data-hl="B"] .kt .col-B{background:#e8f3f1}
-#panel[data-hl="E"] .kt th.col-E,#panel[data-hl="A"] .kt th.col-A,#panel[data-hl="B"] .kt th.col-B{background:#2A9D8F}
+#panel[data-hl="E"] .kt .col-E,#panel[data-hl="A"] .kt .col-A{background:#e8f3f1}
+#panel[data-hl="E"] .kt th.col-E,#panel[data-hl="A"] .kt th.col-A{background:#2A9D8F}
 .vcard{transition:border-color .2s,box-shadow .2s,opacity .2s}
 #panel[data-hl] .vcard{opacity:.5}
-#panel[data-hl="E"] .vc-E,#panel[data-hl="A"] .vc-A,#panel[data-hl="B"] .vc-B{opacity:1;border-color:#264653;box-shadow:0 4px 14px rgba(38,70,83,.14)}
+#panel[data-hl="E"] .vc-E,#panel[data-hl="A"] .vc-A{opacity:1;border-color:#264653;box-shadow:0 4px 14px rgba(38,70,83,.14)}
 .small-note{font-size:12.5px;color:var(--mute)}
 
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -169,7 +169,7 @@ button,.it,.lgi,.drow,tr.click,#crumb a{touch-action:manipulation;-webkit-tap-hi
   #legend .it{flex:0 0 auto;padding:6px 8px;font-size:12px}
   #legend .it b{font-weight:700}
   #legend label{flex:1 1 100%}
-  #trio{grid-template-columns:repeat(3,1fr);padding:10px 10px 46px;gap:8px}
+  #trio{grid-template-columns:repeat(2,1fr);padding:10px 10px 46px;gap:8px}
   #trio .tm{padding:8px}
   #trio .tm h4{font-size:13px}
   #trio .tm .ts{display:none}
@@ -182,7 +182,7 @@ button,.it,.lgi,.drow,tr.click,#crumb a{touch-action:manipulation;-webkit-tap-hi
 <header>
   <h1>Rencana Pembagian Wilayah Kerja<small>Kantor Pertanahan Kabupaten Tabanan · 7 Desember 2026</small></h1>
   <div class="seg" id="seg">
-    <button data-v="E">Eksisting</button><button data-v="A" class="on">Versi A</button><button data-v="B">Versi B</button><span class="sep"></span><button data-v="K">Komparasi</button>
+    <button data-v="E">Eksisting</button><button data-v="A" class="on">Versi A</button><span class="sep"></span><button data-v="K">Komparasi</button>
   </div>
   <div class="srch"><input id="q" placeholder="Cari desa/kelurahan…" autocomplete="off"><ul id="qr"></ul></div>
 </header>
@@ -203,24 +203,20 @@ const WC={I:'#264653',II:'#2A9D8F',III:'#E9C46A',IV:'#F4A261',V:'#E76F51'};
 const TC={I:'#fff',II:'#fff',III:'#3a2f0b',IV:'#3d230c',V:'#fff'};
 const FADE='#E7E8EC';
 const VCOL={E:'#AEB8BE',A:'#2A9D8F',B:'#264653'};
-const VN={E:'Eksisting',A:'Versi A',B:'Versi B'};
+const VN={E:'Eksisting',A:'Versi A'};
 const VM={
  E:{tag:'Pembagian lama berbasis kecamatan utuh',
     prinsip:'Setiap seksi wilayah memegang dua sampai tiga kecamatan secara utuh; Kecamatan Tabanan dibagi ke Seksi Wilayah I dan II.',
     pro:['Wilayah kerja paling kompak (1–2 kelompok desa per wilayah)','Tidak ada perpindahan desa maupun petugas'],
-    con:['Pelayanan rutin sangat timpang: Wilayah I +111%, Wilayah IV −50%','Belum memenuhi arahan agar setiap wilayah tersebar di semua kecamatan']},
+    con:['Pelayanan rutin sangat timpang: deviasi Wilayah I 110,6% dan Wilayah IV 50,4%','Belum memenuhi arahan agar setiap wilayah tersebar di semua kecamatan']},
  A:{tag:'Proporsional per kecamatan',
     prinsip:'Setiap seksi wilayah memperoleh 2–4 desa di setiap kecamatan. Penugasan desa ditentukan dengan optimasi matematis untuk meminimalkan selisih beban antarwilayah.',
     pro:['Beban paling merata: deviasi rutin dan IBWK < 0,5%','Paling tahan terhadap perubahan volume berkas antar-kecamatan'],
-    con:['Desa satu wilayah sering tidak bersebelahan (12–20 kelompok per wilayah)','Rute lapangan kurang efisien; 107 desa berpindah wilayah']},
- B:{tag:'Proporsional berkelompok',
-    prinsip:'Setiap seksi wilayah memperoleh satu kelompok desa yang saling bersebelahan di setiap kecamatan. Penugasan desa ditentukan dengan optimasi berbasis batas desa.',
-    pro:['Wilayah kerja kompak: 6–8 kelompok desa per wilayah','Beban tetap Ideal: deviasi rutin ≤ 3%, IBWK ≤ 2%'],
-    con:['Lebih peka terhadap lonjakan berkas di desa tertentu — perlu evaluasi tiap semester','Jumlah desa per wilayah beragam (20–31 desa)']}
+    con:['Desa satu wilayah sering tidak bersebelahan (12–20 kelompok per wilayah)','Rute lapangan kurang efisien; 107 desa berpindah wilayah']}
 };
 const desa=D.desa,kecs=[...new Set(desa.map(d=>d.k))].sort();
 const fmt=(v,d=0)=>Number(v).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
-const sg=v=>(v>0?'+':'')+fmt(v,1)+'%';
+const sg=v=>fmt(Math.abs(v),1)+'%';
 const F=[['r','Pelayanan rutin 2025',.35],['kw','Bidang KW456',.20],['pr','Prasertel 2025',.15],['l','Luas wilayah (Ha)',.15],['m','Masalah pertanahan 2015–2025',.15]];
 const MM={};F.forEach(([f])=>{const v=desa.map(d=>d[f]);MM[f]=[Math.min(...v),Math.max(...v)];});
 const N=(d,f)=>MM[f][1]===MM[f][0]?0:(d[f]-MM[f][0])/(MM[f][1]-MM[f][0])*100;
@@ -264,14 +260,14 @@ addEventListener('resize',()=>setVB());
 
 // ---- trio (comparison maps)
 const trio=document.getElementById('trio');
-trio.innerHTML=['E','A','B'].map(v=>{const [dr]=maxDev(v,'r'),[di]=maxDev(v,'ib');const fr=Object.values(D.meta.frag[v]);
+trio.innerHTML=['E','A'].map(v=>{const [dr]=maxDev(v,'r'),[di]=maxDev(v,'ib');const fr=Object.values(D.meta.frag[v]);
   return `<div class="tm" data-v="${v}"><h4><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${VCOL[v]};margin-right:7px"></i>${VN[v]}<button class="open" data-v="${v}">Buka ›</button></h4><div class="ts">${VM[v].tag}<br>Deviasi rutin maks. <b>${fmt(dr,1)}%</b> · kelompok desa ${Math.min(...fr)}–${Math.max(...fr)}</div>
   <svg viewBox="0 0 ${D.vb[0]} ${D.vb[1]}" preserveAspectRatio="xMidYMid meet" data-v="${v}">${desa.map((d,i)=>`<path class="desa" data-i="${i}" d="${d.d}" fill="${WC[d[v]]}"/>`).join('')}${kecSVG()}</svg></div>`;}).join('')+
   `<div class="tleg">${WIL.map(w=>`<span><i style="background:${WC[w]}"></i>Seksi Wilayah ${w}</span>`).join('')}</div>`;
 function hl(v){const p=document.getElementById('panel');if(v)p.dataset.hl=v;else delete p.dataset.hl;trio.querySelectorAll('.tm').forEach(c=>c.classList.toggle('hov',c.dataset.v===v));trio.classList.toggle('hashl',!!v);}
 trio.querySelectorAll('.tm').forEach(c=>{c.onpointerenter=e=>{if(e.pointerType==='mouse')hl(c.dataset.v);};c.onpointerleave=e=>{if(e.pointerType==='mouse')hl(null);};});
 trio.querySelectorAll('.open').forEach(b=>b.onclick=e=>{e.stopPropagation();V=b.dataset.v;selW=null;selD=null;hl(null);render();});
-const trioTip=(e,d)=>{tip.innerHTML=`<b>${d.n}</b> · Kec. ${d.k}<br>Eksisting <b>${d.E}</b> · Versi A <b>${d.A}</b> · Versi B <b>${d.B}</b>`;showTip(e);};
+const trioTip=(e,d)=>{tip.innerHTML=`<b>${d.n}</b> · Kec. ${d.k}<br>Eksisting <b>${d.E}</b> · Versi A <b>${d.A}</b>`;showTip(e);};
 trio.querySelectorAll('svg').forEach(s=>{
   s.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const p=e.target.closest('.desa');if(!p){tip.style.display='none';return;}trioTip(e,desa[+p.dataset.i]);});
   s.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none';});
@@ -311,7 +307,7 @@ function legend(){
 }
 function crumb(){
   const c=document.getElementById('crumb');
-  if(V==='K'){c.innerHTML='<span>Komparasi Eksisting · Versi A · Versi B</span>';return;}
+  if(V==='K'){c.innerHTML='<span>Komparasi Eksisting · Versi A</span>';return;}
   let h=`<a data-g="home">${VN[V]}</a>`;
   if(selW)h+=` › <a data-g="w">Seksi Wilayah ${selW}</a>`;
   if(selD!==null)h+=` › <span>${desa[selD].n}</span>`;
@@ -345,7 +341,7 @@ function panelW(){
 function panelD(){
   const d=desa[selD],w=d[V],s=stats(V,w);
   let h=`<div class="eyebrow">Desa/Kelurahan · Kecamatan ${d.k}</div><h2>${d.n}</h2>`;
-  h+=sec('Seksi wilayah',`<table class="at">${['E','A','B'].map(v=>`<tr class="${v===V?'hl':''}"><td>${VN[v]}${v===V?' <span style="color:var(--mute);font-size:12px">· ditampilkan</span>':''}</td><td class="n"><span class="vtag" style="background:${WC[d[v]]};color:${TC[d[v]]}">Wilayah ${d[v]}</span></td></tr>`).join('')}</table>`);
+  h+=sec('Seksi wilayah',`<table class="at">${['E','A'].map(v=>`<tr class="${v===V?'hl':''}"><td>${VN[v]}${v===V?' <span style="color:var(--mute);font-size:12px">· ditampilkan</span>':''}</td><td class="n"><span class="vtag" style="background:${WC[d[v]]};color:${TC[d[v]]}">Wilayah ${d[v]}</span></td></tr>`).join('')}</table>`);
   h+=sec('Atribut beban',`<table class="at"><tr><th>Parameter</th><th class="n">Nilai</th><th class="n">Normalisasi</th><th class="n">Bobot</th></tr>`+
     F.map(([f,nm,b])=>`<tr><td>${nm}</td><td class="n">${fmt(d[f],f==='l'?2:0)}</td><td class="n">${fmt(N(d,f),1)}</td><td class="n">${b*100}%</td></tr>`).join('')+
     `<tr class="hl"><td><b>IBWK desa</b></td><td class="n"><b>${d.ib}</b></td><td colspan="2" class="n" style="color:var(--mute);font-size:12.5px">peringkat ${[...desa].sort((a,b)=>b.ib-a.ib).indexOf(d)+1} dari 133</td></tr></table>`);
@@ -357,7 +353,7 @@ function panelD(){
   document.getElementById('panel').innerHTML=h;
 }
 function groupedBars(f,ref,title,unit){
-  const Wd=620,Hh=260,pl=54,pr=10,pb=40,pt=30,vs=['E','A','B'];
+  const Wd=620,Hh=260,pl=54,pr=10,pb=40,pt=30,vs=['E','A'];
   const vals={};vs.forEach(v=>{vals[v]={};WIL.forEach(w=>vals[v][w]=stats(v,w)[f]);});
   const raw=Math.max(...vs.flatMap(v=>WIL.map(w=>vals[v][w])),ref*1.1);
   const step=Math.pow(10,Math.floor(Math.log10(raw/4)));const nice=[1,2,2.5,5,10].map(x=>x*step).find(x=>raw/x<=5);const mx=Math.ceil(raw/nice)*nice;
@@ -378,7 +374,7 @@ function groupedBars(f,ref,title,unit){
   return `<div class="chart"><div class="ch-h"><b>${title}</b><span><i style="display:inline-block;width:16px;border-top:2px dashed #E76F51;vertical-align:3px;margin-right:5px"></i>rata-rata ${fmt(ref,f==='ib'?1:0)} ${unit||''} · <i style="display:inline-block;width:12px;height:10px;background:rgba(42,157,143,.18);vertical-align:-1px;margin:0 5px"></i>rentang ±10%</span></div>${h}<div class="lg">${vs.map(v=>`<span class="lgi" data-v="${v}"><i style="background:${VCOL[v]}"></i>${VN[v]}</span>`).join('')}</div></div>`;
 }
 function panelK(){
-  const vs=['E','A','B'];
+  const vs=['E','A'];
   const row=(lab,fn,fmtf,better)=>{const x=vs.map(fn);const best=better==='min'?Math.min(...x):better==='max'?Math.max(...x):null;
     return `<tr><td>${lab}</td>${x.map((v,j)=>`<td class="n col-${vs[j]} ${best!==null&&v===best?'best':''}">${fmtf(v)}</td>`).join('')}</tr>`;};
   const fr=v=>Object.values(D.meta.frag[v]);const nd=v=>WIL.map(w=>stats(v,w).n);
@@ -392,11 +388,11 @@ function panelK(){
     row('Desa berpindah dari eksisting',v=>desa.filter(d=>d[v]!==d.E).length,x=>x,'min')+
     row('Peluang timpang lagi &gt;10%*',v=>D.meta.risk[v],x=>x+'%','min')+
     `<tr><td>Rentang jumlah desa per wilayah</td>${vs.map(v=>`<td class="n col-${v}">${Math.min(...nd(v))}–${Math.max(...nd(v))}</td>`).join('')}</tr></table>`;
-  let h=`<div class="eyebrow">Rangkuman</div><h2>Komparasi Tiga Pembagian</h2><div class="lead">Eksisting dibandingkan dengan dua rancangan pembagian s.d. tingkat desa.</div>`;
+  let h=`<div class="eyebrow">Rangkuman</div><h2>Komparasi Pembagian</h2><div class="lead">Pembagian eksisting dibandingkan dengan rancangan Versi A (s.d. tingkat desa).</div>`;
   h+=sec('Indikator','<div class="tw">'+t+'</div>'+`<div class="callout" style="margin-top:10px">Nilai tebal hijau = terbaik pada baris tersebut. *Simulasi 5.000 kali: volume berkas tiap kecamatan dan desa diubah acak (±20% dan ±15%), lalu dihitung peluang deviasi rutin antarwilayah melebihi 10%.</div>`);
   h+=sec('Sebaran beban per wilayah',`<p class="small-note">Arahkan kursor ke kartu peta atau legenda untuk menyorot satu versi.</p>`+groupedBars('ib',TGT,'Total IBWK','')+groupedBars('r',MR,'Pelayanan rutin 2025','berkas'));
   h+=sec('Karakter masing-masing',`<div class="vcards">${vs.map(v=>`<div class="vcard vc-${v}"><h5>${VN[v]}</h5><div class="tg">${VM[v].tag}</div><ul>${VM[v].pro.map(x=>`<li class="p">${x}</li>`).join('')}${VM[v].con.map(x=>`<li class="m">${x}</li>`).join('')}</ul></div>`).join('')}</div>`);
-  h+=sec('Catatan analisis',`<div class="reco">Kedua rancangan memenuhi kriteria <b>Ideal</b> dan arahan agar setiap seksi wilayah hadir di seluruh kecamatan. <b>Versi B</b> menawarkan wilayah kerja yang lebih kompak untuk pekerjaan lapangan dengan beban tetap merata; <b>Versi A</b> unggul dalam pemerataan dan ketahanan terhadap perubahan volume, tetapi desanya lebih tersebar. Pilihan bergantung pada prioritas: efisiensi rute lapangan atau kestabilan pemerataan beban.</div>`);
+  h+=sec('Catatan analisis',`<div class="reco">Versi A memenuhi kriteria <b>Ideal</b> di kelima seksi wilayah dan arahan agar setiap seksi wilayah hadir di seluruh kecamatan. Deviasi pelayanan rutin turun dari <b>110,6%</b> menjadi <b>di bawah 0,5%</b>, dan pemerataan ini paling tahan terhadap perubahan volume berkas antar-kecamatan. Konsekuensinya, desa satu wilayah lebih tersebar sehingga jadwal lapangan perlu disusun per kecamatan.</div>`);
   document.getElementById('panel').innerHTML=h;
   document.querySelectorAll('#panel .lgi').forEach(l=>{l.onmouseenter=()=>hl(l.dataset.v);l.onmouseleave=()=>hl(null);});
 }
@@ -435,7 +431,7 @@ const q=document.getElementById('q'),qr=document.getElementById('qr');
 q.oninput=()=>{const s=q.value.trim().toLowerCase();if(!s){qr.style.display='none';return;}
   const m=desa.map((d,i)=>[d,i]).filter(([d])=>d.n.toLowerCase().includes(s)).slice(0,12);
   qr.innerHTML=m.length?m.map(([d,i])=>`<li data-i="${i}">${d.n} <span>· ${d.k}</span></li>`).join(''):'<li style="color:#999">Tidak ditemukan</li>';qr.style.display='block';};
-qr.onclick=e=>{const li=e.target.closest('li[data-i]');if(!li)return;if(V==='K')V='B';selD=+li.dataset.i;selW=null;q.value='';qr.style.display='none';render();zoomTo(selD);};
+qr.onclick=e=>{const li=e.target.closest('li[data-i]');if(!li)return;if(V==='K')V='A';selD=+li.dataset.i;selW=null;q.value='';qr.style.display='none';render();zoomTo(selD);};
 addEventListener('click',e=>{if(!e.target.closest('.srch'))qr.style.display='none';});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(selD!==null)selD=null;else selW=null;render();}});
 setVB();render();

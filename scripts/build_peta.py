@@ -17,10 +17,10 @@ TPL = ROOT / "scripts" / "peta_template.html"
 OUT = ROOT / "index.html"
 
 SIMPLIFY_M = 20          # toleransi penyederhanaan batas (meter), menjaga batas bersama antar desa
-VERSI = {"E": "wil_eksisting", "A": "wil_versi_a", "B": "wil_versi_b"}
+VERSI = {"E": "wil_eksisting", "A": "wil_versi_a"}
 WIL = ["I", "II", "III", "IV", "V"]
 # Peluang deviasi rutin > 10% dari simulasi 5.000 kali (lihat README)
-RISK = {"E": 100, "A": 27, "B": 55}
+RISK = {"E": 100, "A": 27}
 
 g = gpd.read_file(SRC)
 if g.crs is None or g.crs.to_epsg() != 23837:
@@ -62,7 +62,7 @@ for kn, idx in g.groupby("kecamatan").groups.items():
 desa = []
 for i, r in g.iterrows():
     p = r.geometry.representative_point(); x, y = tr(p.x, p.y)
-    desa.append(dict(n=r.desa, k=r.kecamatan, E=r.wil_eksisting, A=r.wil_versi_a, B=r.wil_versi_b,
+    desa.append(dict(n=r.desa, k=r.kecamatan, E=r.wil_eksisting, A=r.wil_versi_a,
                      r=int(r.rutin_2025), kw=int(r.kw456_2025), pr=int(r.prasertel_2025),
                      l=round(float(r.luas_tabel_ha), 2), lg=round(r.geometry.area / 1e4, 1),
                      m=int(r.masalah_2015_2025), ib=int(r.ibwk), ibl=int(r.ibwk_file_awal),
