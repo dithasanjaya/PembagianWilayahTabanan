@@ -5,7 +5,7 @@ Peta interaktif pembagian seksi wilayah s.d. tingkat desa/kelurahan (133 desa, 1
 | Skema | Ringkasan |
 |---|---|
 | **Eksisting** | Pembagian berbasis kecamatan utuh |
-| **Versi A** | Proporsional per kecamatan: 2–4 desa per wilayah di setiap kecamatan |
+| **Rencana** | Proporsional per kecamatan: 2–4 desa per wilayah di setiap kecamatan |
 
 Buka `index.html` langsung di browser (tidak perlu internet). Tab **Komparasi** merangkum keduanya.
 
@@ -33,7 +33,7 @@ Ubah tampilan di `scripts/peta_template.html`; ubah data atau penugasan wilayah 
 - **Atribut** (dari `Tabanan_Versi Ideal.xlsx`): pelayanan rutin 2025, bidang KW456 2025, prasertel 2025, luas desa, masalah pertanahan 2015–2025.
 - **IBWK** = 0,35·N rutin + 0,20·N KW456 + 0,15·N prasertel + 0,15·N luas + 0,15·N masalah, dengan normalisasi min–max atas seluruh 133 desa (Nota Dinas Setjen ATR/BPN 243/ND-100.OT.01/VI/2026). Kolom `ibwk_file_awal` menyimpan nilai dari file awal yang rentang normalisasi masalahnya hanya s.d. baris 101.
 - **Kriteria deviasi IBWK**: ≤10% Ideal · >10–15% Dapat diterima · >15–20% Dapat diterima dengan justifikasi · >20% Perlu penyesuaian ulang.
-- **Versi A** disusun dengan optimasi Mixed Integer Linear Programming (SciPy/HiGHS) yang meminimalkan selisih beban (prioritas pelayanan rutin, lalu IBWK, KW456, prasertel, luas), dengan syarat setiap wilayah hadir di seluruh 10 kecamatan dengan 2–4 desa per kecamatan.
+- **Rencana** disusun dengan optimasi Mixed Integer Linear Programming (SciPy/HiGHS) yang meminimalkan selisih beban (prioritas pelayanan rutin, lalu IBWK, KW456, prasertel, luas), dengan syarat setiap wilayah hadir di seluruh 10 kecamatan dengan 2–4 desa per kecamatan.
 - **Deviasi** ditampilkan sebagai nilai absolut: |beban wilayah − rata-rata| ÷ rata-rata × 100%.
 - **Peluang timpang lagi**: simulasi 5.000 kali dengan volume berkas tiap kecamatan dan desa diubah acak (lognormal σ=0,20 dan σ=0,15).
 

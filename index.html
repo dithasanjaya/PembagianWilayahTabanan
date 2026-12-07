@@ -91,6 +91,12 @@ td.best{font-weight:700;color:#1f6f66}
 .ok{background:#d9efe9;color:#1f6f66}.mid{background:#fbefcf;color:#7a5800}.bad{background:#fbe0d6;color:var(--warn)}
 .vtag{display:inline-block;padding:3px 10px;border-radius:6px;font-weight:700;font-size:12.5px}
 .callout{background:var(--soft);border-left:3px solid var(--c1);border-radius:0 8px 8px 0;padding:10px 14px;font-size:13px;color:#43505a;line-height:1.55}
+.callout ul{list-style:none;margin:0;padding:0}
+.callout li{position:relative;padding-left:14px;margin:3px 0}
+.callout li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:#9aa7ad}
+.callout li ul{margin-top:3px}
+.callout li li::before{width:4px;height:4px;background:#c3ccd0}
+.callout b.k{color:var(--c1)}
 .callout.warn{border-left-color:#E76F51;background:#fdf0e9;color:#6d2c14}
 .kgrp{margin-top:14px}
 .kgrp .kh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700;color:var(--c1);padding:4px 0 6px;border-bottom:2px solid var(--line)}
@@ -182,7 +188,7 @@ button,.it,.lgi,.drow,tr.click,#crumb a{touch-action:manipulation;-webkit-tap-hi
 <header>
   <h1>Rencana Pembagian Wilayah Kerja<small>Kantor Pertanahan Kabupaten Tabanan · 7 Desember 2026</small></h1>
   <div class="seg" id="seg">
-    <button data-v="E">Eksisting</button><button data-v="A" class="on">Versi A</button><span class="sep"></span><button data-v="K">Komparasi</button>
+    <button data-v="E">Eksisting</button><button data-v="A" class="on">Rencana</button><span class="sep"></span><button data-v="K">Komparasi</button>
   </div>
   <div class="srch"><input id="q" placeholder="Cari desa/kelurahan…" autocomplete="off"><ul id="qr"></ul></div>
 </header>
@@ -203,7 +209,7 @@ const WC={I:'#264653',II:'#2A9D8F',III:'#E9C46A',IV:'#F4A261',V:'#E76F51'};
 const TC={I:'#fff',II:'#fff',III:'#3a2f0b',IV:'#3d230c',V:'#fff'};
 const FADE='#E7E8EC';
 const VCOL={E:'#AEB8BE',A:'#2A9D8F',B:'#264653'};
-const VN={E:'Eksisting',A:'Versi A'};
+const VN={E:'Eksisting',A:'Rencana'};
 const VM={
  E:{tag:'Pembagian lama berbasis kecamatan utuh',
     prinsip:'Setiap seksi wilayah memegang dua sampai tiga kecamatan secara utuh; Kecamatan Tabanan dibagi ke Seksi Wilayah I dan II.',
@@ -267,7 +273,7 @@ trio.innerHTML=['E','A'].map(v=>{const [dr]=maxDev(v,'r'),[di]=maxDev(v,'ib');co
 function hl(v){const p=document.getElementById('panel');if(v)p.dataset.hl=v;else delete p.dataset.hl;trio.querySelectorAll('.tm').forEach(c=>c.classList.toggle('hov',c.dataset.v===v));trio.classList.toggle('hashl',!!v);}
 trio.querySelectorAll('.tm').forEach(c=>{c.onpointerenter=e=>{if(e.pointerType==='mouse')hl(c.dataset.v);};c.onpointerleave=e=>{if(e.pointerType==='mouse')hl(null);};});
 trio.querySelectorAll('.open').forEach(b=>b.onclick=e=>{e.stopPropagation();V=b.dataset.v;selW=null;selD=null;hl(null);render();});
-const trioTip=(e,d)=>{tip.innerHTML=`<b>${d.n}</b> · Kec. ${d.k}<br>Eksisting <b>${d.E}</b> · Versi A <b>${d.A}</b>`;showTip(e);};
+const trioTip=(e,d)=>{tip.innerHTML=`<b>${d.n}</b> · Kec. ${d.k}<br>Eksisting <b>${d.E}</b> · Rencana <b>${d.A}</b>`;showTip(e);};
 trio.querySelectorAll('svg').forEach(s=>{
   s.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const p=e.target.closest('.desa');if(!p){tip.style.display='none';return;}trioTip(e,desa[+p.dataset.i]);});
   s.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none';});
@@ -307,12 +313,13 @@ function legend(){
 }
 function crumb(){
   const c=document.getElementById('crumb');
-  if(V==='K'){c.innerHTML='<span>Komparasi Eksisting · Versi A</span>';return;}
+  if(V==='K'){c.innerHTML='<span>Komparasi Eksisting · Rencana</span>';return;}
   let h=`<a data-g="home">${VN[V]}</a>`;
   if(selW)h+=` › <a data-g="w">Seksi Wilayah ${selW}</a>`;
   if(selD!==null)h+=` › <span>${desa[selD].n}</span>`;
   c.innerHTML=h;c.querySelectorAll('a').forEach(a=>a.onclick=()=>{if(a.dataset.g==='home'){selW=null;selD=null;}else selD=null;render();});
 }
+const co=(items,cls='',st='')=>`<div class="callout ${cls}" style="${st}"><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 const sec=(t,b)=>`<div class="sec"><div class="st">${t}</div>${b}</div>`;
 function panelHome(){
   const m=VM[V],[dr]=maxDev(V,'r'),[di]=maxDev(V,'ib'),fr=Object.values(D.meta.frag[V]),mv=desa.filter(d=>d[V]!==d.E).length;
@@ -320,8 +327,8 @@ function panelHome(){
   h+=sec('Prinsip',`<p>${m.prinsip}</p>`);
   h+=sec('Penilaian',`<div class="pc"><div class="pro"><h5>Kelebihan</h5><ul>${m.pro.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="con"><h5>Perlu diperhatikan</h5><ul>${m.con.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`);
   h+=sec('Indikator utama',`<div class="kpis"><div class="kpi"><b>${fmt(dr,1)}%</b><span>deviasi maks. pelayanan rutin</span></div><div class="kpi"><b>${fmt(di,1)}%</b><span>deviasi maks. IBWK</span></div><div class="kpi"><b>${Math.min(...fr)}–${Math.max(...fr)}</b><span>kelompok desa per wilayah</span></div><div class="kpi"><b>${mv}</b><span>desa berpindah dari eksisting</span></div></div>`);
-  h+=sec('Hasil perhitungan',ibwkTable(V,'ib')+`<div class="callout" style="margin-top:12px">Target IBWK = total IBWK kabupaten (${fmt(TOT.ib)}) ÷ 5 seksi wilayah. Standar deviasi = |Total IBWK − Target| ÷ Target × 100%. Keterangan: 0–10% Ideal · &gt;10–15% Dapat diterima · &gt;15–20% Dapat diterima dengan justifikasi geografis/aksesibilitas · &gt;20% Perlu penyesuaian ulang. Kolom Rutin adalah kontrol tambahan (rata-rata ${fmt(MR)} berkas per wilayah).</div>`);
-  h+=sec('Cara membaca',`<div class="callout">Klik baris tabel atau legenda untuk menyorot satu seksi wilayah dan melihat daftar desanya. Klik desa di peta untuk melihat atributnya. Scroll untuk memperbesar; nama desa muncul saat peta diperbesar.</div>`);
+  h+=sec('Hasil perhitungan',ibwkTable(V,'ib')+co([`<b class="k">Target IBWK</b> = total IBWK kabupaten (${fmt(TOT.ib)}) ÷ 5 seksi wilayah = ${fmt(TGT,1)}.`,'<b class="k">Standar deviasi</b> = |Total IBWK − Target| ÷ Target × 100% (nilai absolut).','<b class="k">Keterangan</b>:<ul><li>0–10%: Ideal</li><li>&gt;10–15%: Dapat diterima</li><li>&gt;15–20%: Dapat diterima dengan justifikasi geografis/aksesibilitas</li><li>&gt;20%: Perlu penyesuaian ulang</li></ul>',`<b class="k">Rutin</b> adalah kontrol tambahan (rata-rata ${fmt(MR)} berkas per wilayah).`],'','margin-top:12px'));
+  h+=sec('Cara membaca',co(['Klik baris tabel atau legenda untuk menyorot satu seksi wilayah dan melihat daftar desanya.','Klik desa di peta untuk melihat atributnya.','Scroll (atau cubit di tablet) untuk memperbesar; nama desa muncul saat peta diperbesar.']));
   document.getElementById('panel').innerHTML=h;
   document.querySelectorAll('#panel tr.click').forEach(r=>r.onclick=()=>{selW=r.dataset.w;render();});
 }
@@ -347,9 +354,9 @@ function panelD(){
     `<tr class="hl"><td><b>IBWK desa</b></td><td class="n"><b>${d.ib}</b></td><td colspan="2" class="n" style="color:var(--mute);font-size:12.5px">peringkat ${[...desa].sort((a,b)=>b.ib-a.ib).indexOf(d)+1} dari 133</td></tr></table>`);
   h+=sec(`Kontribusi ke Seksi Wilayah ${w}`,`<div class="kpis k3"><div class="kpi"><b>${fmt(d.r/s.r*100,1)}%</b><span>pelayanan rutin wilayah (${fmt(s.r)})</span></div><div class="kpi"><b>${fmt(d.ib/s.ib*100,1)}%</b><span>IBWK wilayah (${fmt(s.ib)})</span></div><div class="kpi"><b>${fmt(d.kw/s.kw*100,1)}%</b><span>KW456 wilayah (${fmt(s.kw)})</span></div></div>`);
   let lu=`<table class="at"><tr><td>Luas di tabel input</td><td class="n">${fmt(d.l,2)} Ha</td></tr><tr><td>Luas dari batas desa (shapefile)</td><td class="n">${fmt(d.lg,1)} Ha</td></tr></table>`;
-  if(Math.abs(d.lg-d.l)/Math.max(d.l,1)>0.5)lu+=`<div class="callout warn" style="margin-top:10px">Luas di tabel dan di shapefile berbeda lebih dari 50% — perlu dicek sebelum dipakai sebagai dasar IBWK.</div>`;
+  if(Math.abs(d.lg-d.l)/Math.max(d.l,1)>0.5)lu+=co(['Luas di tabel dan di shapefile berbeda lebih dari 50%.','Perlu dicek sebelum dipakai sebagai dasar IBWK.'],'warn','margin-top:10px');
   h+=sec('Luas',lu);
-  h+=`<div class="callout" style="margin-top:20px">Normalisasi min–max atas seluruh 133 desa. IBWK = 0,35·N rutin + 0,20·N KW456 + 0,15·N prasertel + 0,15·N luas + 0,15·N masalah.</div>`;
+  h+=co(['Normalisasi min–max atas seluruh 133 desa.','IBWK = 0,35·N rutin + 0,20·N KW456 + 0,15·N prasertel + 0,15·N luas + 0,15·N masalah.'],'','margin-top:20px');
   document.getElementById('panel').innerHTML=h;
 }
 function groupedBars(f,ref,title,unit){
@@ -368,7 +375,7 @@ function groupedBars(f,ref,title,unit){
     vs.forEach((v,j)=>{const x=gx+bw*j+2,val=vals[v][w],y=Y(val),bh=Hh-pb-y,dv=(val-ref)/ref*100,r=Math.min(5,(bw-6)/2);
       h+=`<g class="ser ser-${v}"><path d="M${x},${Hh-pb} V${y+r} Q${x},${y} ${x+r},${y} H${x+bw-6-r} Q${x+bw-6},${y} ${x+bw-6},${y+r} V${Hh-pb} Z" fill="${VCOL[v]}"><title>${VN[v]} · Wilayah ${w}: ${fmt(val)} (${sg(dv)})</title></path>
       <text class="vl" x="${x+(bw-6)/2}" y="${y-6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${v==='E'?'#5b666d':VCOL[v]}">${fmt(val)}</text>
-      <text class="vl" x="${x+(bw-6)/2}" y="${y-18}" text-anchor="middle" font-size="9.5" fill="${Math.abs(dv)<=10?'#1f6f66':'#b4532f'}">${sg(dv)}</text></g>`;});
+      <text class="vl" x="${x+(bw-6)/2}" y="${y-18}" text-anchor="middle" font-size="9.5" fill="${Math.abs(dv)<=10?'#1f6f66':'#b4532f'}">${fmt(Math.abs(dv),f==='ib'?2:1)}%</text></g>`;});
     h+=`<rect x="${pl+gw*i+gw/2-22}" y="${Hh-pb+10}" width="10" height="10" rx="2" fill="${WC[w]}"/><text x="${pl+gw*i+gw/2-8}" y="${Hh-pb+19}" font-size="12" font-weight="700" fill="#33414a">Wil. ${w}</text>`;});
   h+='</svg>';
   return `<div class="chart"><div class="ch-h"><b>${title}</b><span><i style="display:inline-block;width:16px;border-top:2px dashed #E76F51;vertical-align:3px;margin-right:5px"></i>rata-rata ${fmt(ref,f==='ib'?1:0)} ${unit||''} · <i style="display:inline-block;width:12px;height:10px;background:rgba(42,157,143,.18);vertical-align:-1px;margin:0 5px"></i>rentang ±10%</span></div>${h}<div class="lg">${vs.map(v=>`<span class="lgi" data-v="${v}"><i style="background:${VCOL[v]}"></i>${VN[v]}</span>`).join('')}</div></div>`;
@@ -388,11 +395,11 @@ function panelK(){
     row('Desa berpindah dari eksisting',v=>desa.filter(d=>d[v]!==d.E).length,x=>x,'min')+
     row('Peluang timpang lagi &gt;10%*',v=>D.meta.risk[v],x=>x+'%','min')+
     `<tr><td>Rentang jumlah desa per wilayah</td>${vs.map(v=>`<td class="n col-${v}">${Math.min(...nd(v))}–${Math.max(...nd(v))}</td>`).join('')}</tr></table>`;
-  let h=`<div class="eyebrow">Rangkuman</div><h2>Komparasi Pembagian</h2><div class="lead">Pembagian eksisting dibandingkan dengan rancangan Versi A (s.d. tingkat desa).</div>`;
-  h+=sec('Indikator','<div class="tw">'+t+'</div>'+`<div class="callout" style="margin-top:10px">Nilai tebal hijau = terbaik pada baris tersebut. *Simulasi 5.000 kali: volume berkas tiap kecamatan dan desa diubah acak (±20% dan ±15%), lalu dihitung peluang deviasi rutin antarwilayah melebihi 10%.</div>`);
-  h+=sec('Sebaran beban per wilayah',`<p class="small-note">Arahkan kursor ke kartu peta atau legenda untuk menyorot satu versi.</p>`+groupedBars('ib',TGT,'Total IBWK','')+groupedBars('r',MR,'Pelayanan rutin 2025','berkas'));
+  let h=`<div class="eyebrow">Rangkuman</div><h2>Komparasi Pembagian</h2><div class="lead">Pembagian eksisting dibandingkan dengan Rencana pembagian s.d. tingkat desa.</div>`;
+  h+=sec('Indikator','<div class="tw">'+t+'</div>'+co(['Nilai tebal hijau = terbaik pada baris tersebut.','Semua deviasi dalam nilai absolut.','*Simulasi 5.000 kali: volume berkas tiap kecamatan dan desa diubah acak (±20% dan ±15%), lalu dihitung peluang deviasi rutin antarwilayah melebihi 10%.'],'','margin-top:10px'));
+  h+=sec('Sebaran beban per wilayah',`<p class="small-note">Arahkan kursor ke kartu peta atau legenda untuk menyorot salah satu pembagian.</p>`+groupedBars('ib',TGT,'Total IBWK','')+groupedBars('r',MR,'Pelayanan rutin 2025','berkas'));
   h+=sec('Karakter masing-masing',`<div class="vcards">${vs.map(v=>`<div class="vcard vc-${v}"><h5>${VN[v]}</h5><div class="tg">${VM[v].tag}</div><ul>${VM[v].pro.map(x=>`<li class="p">${x}</li>`).join('')}${VM[v].con.map(x=>`<li class="m">${x}</li>`).join('')}</ul></div>`).join('')}</div>`);
-  h+=sec('Catatan analisis',`<div class="reco">Versi A memenuhi kriteria <b>Ideal</b> di kelima seksi wilayah dan arahan agar setiap seksi wilayah hadir di seluruh kecamatan. Deviasi pelayanan rutin turun dari <b>110,6%</b> menjadi <b>di bawah 0,5%</b>, dan pemerataan ini paling tahan terhadap perubahan volume berkas antar-kecamatan. Konsekuensinya, desa satu wilayah lebih tersebar sehingga jadwal lapangan perlu disusun per kecamatan.</div>`);
+  h+=sec('Catatan analisis',`<div class="reco">Rencana memenuhi kriteria <b>Ideal</b> di kelima seksi wilayah dan arahan agar setiap seksi wilayah hadir di seluruh kecamatan. Deviasi pelayanan rutin turun dari <b>110,6%</b> menjadi <b>di bawah 0,5%</b>, dan pemerataan ini paling tahan terhadap perubahan volume berkas antar-kecamatan. Konsekuensinya, desa satu wilayah lebih tersebar sehingga jadwal lapangan perlu disusun per kecamatan.</div>`);
   document.getElementById('panel').innerHTML=h;
   document.querySelectorAll('#panel .lgi').forEach(l=>{l.onmouseenter=()=>hl(l.dataset.v);l.onmouseleave=()=>hl(null);});
 }
